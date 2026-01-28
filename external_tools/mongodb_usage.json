@@ -1,0 +1,195 @@
+{
+  "tool_name": "mongodb",
+  "description": "MongoDB integration for task storage with CRUD operations",
+  "base_url": "MONGO_URI environment variable",
+  "auth_type": "connection_string",
+  "environment_variables": {
+    "required": [
+      {
+        "name": "MONGO_URI",
+        "description": "MongoDB connection string (e.g., mongodb+srv://username:password@cluster.mongodb.net/)",
+        "example": "mongodb+srv://user:pass@cluster.mongodb.net/"
+      },
+      {
+        "name": "MONGO_DB_NAME",
+        "description": "MongoDB database name",
+        "example": "taskmanager"
+      }
+    ],
+    "optional": [
+      {
+        "name": "MONGO_COLLECTION_NAME",
+        "description": "MongoDB collection name for tasks (defaults to 'tasks')",
+        "default": "tasks"
+      }
+    ]
+  },
+  "api_endpoints": [
+    {
+      "method": "POST",
+      "path": "/api/mongodb",
+      "action": "connect",
+      "description": "Test MongoDB connection",
+      "request_body": {
+        "action": "connect"
+      },
+      "response": {
+        "success": true,
+        "message": "Successfully connected to MongoDB",
+        "database": "taskmanager"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/mongodb",
+      "action": "create",
+      "description": "Create a new task document",
+      "request_body": {
+        "action": "create",
+        "title": "Task title (required)",
+        "description": "Task description (optional)",
+        "dueDate": "ISO date string (optional)",
+        "priority": "Number 0-10 (optional, default: 5)",
+        "priorityReasoning": "AI reasoning for priority (optional)",
+        "tags": ["array", "of", "tags"]
+      },
+      "response": {
+        "success": true,
+        "taskId": "65a1b2c3d4e5f6g7h8i9j0k1",
+        "task": {
+          "_id": "65a1b2c3d4e5f6g7h8i9j0k1",
+          "title": "Task title",
+          "description": "Task description",
+          "dueDate": "2026-02-01T00:00:00.000Z",
+          "priority": 8,
+          "priorityReasoning": "High priority due to deadline",
+          "completed": false,
+          "tags": ["work", "urgent"],
+          "createdAt": "2026-01-28T20:00:00.000Z",
+          "updatedAt": "2026-01-28T20:00:00.000Z"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/mongodb?action=read&filter={}&limit=100",
+      "description": "Read tasks with optional filters",
+      "query_params": {
+        "action": "read",
+        "filter": "JSON string of MongoDB filter (optional)",
+        "limit": "Number of tasks to return (optional, default: 100)"
+      },
+      "response": {
+        "success": true,
+        "tasks": [],
+        "count": 0
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/mongodb",
+      "description": "Update task by ID",
+      "request_body": {
+        "taskId": "65a1b2c3d4e5f6g7h8i9j0k1",
+        "updates": {
+          "completed": true,
+          "priority": 5
+        }
+      },
+      "response": {
+        "success": true,
+        "task": {}
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/mongodb?taskId=65a1b2c3d4e5f6g7h8i9j0k1",
+      "description": "Delete task by ID",
+      "query_params": {
+        "taskId": "MongoDB ObjectId string"
+      },
+      "response": {
+        "success": true,
+        "message": "Task deleted successfully",
+        "deletedCount": 1
+      }
+    }
+  ],
+  "client_library": {
+    "import": "import { mongoClient } from '@/lib/external/mongodb'",
+    "methods": [
+      {
+        "name": "connect",
+        "description": "Test MongoDB connection",
+        "example": "const result = await mongoClient.connect();"
+      },
+      {
+        "name": "createTask",
+        "description": "Create a new task",
+        "example": "const result = await mongoClient.createTask({ title: 'New Task', priority: 8, tags: ['work'] });"
+      },
+      {
+        "name": "readTasks",
+        "description": "Read tasks with optional filter",
+        "example": "const result = await mongoClient.readTasks({ completed: false }, 50);"
+      },
+      {
+        "name": "updateTask",
+        "description": "Update a task by ID",
+        "example": "const result = await mongoClient.updateTask('taskId', { completed: true });"
+      },
+      {
+        "name": "deleteTask",
+        "description": "Delete a task by ID",
+        "example": "const result = await mongoClient.deleteTask('taskId');"
+      },
+      {
+        "name": "getTaskById",
+        "description": "Get a single task by ID",
+        "example": "const result = await mongoClient.getTaskById('taskId');"
+      },
+      {
+        "name": "completeTask",
+        "description": "Mark a task as completed",
+        "example": "const result = await mongoClient.completeTask('taskId');"
+      },
+      {
+        "name": "uncompleteTask",
+        "description": "Mark a task as incomplete",
+        "example": "const result = await mongoClient.uncompleteTask('taskId');"
+      },
+      {
+        "name": "getIncompleteTasks",
+        "description": "Get all incomplete tasks",
+        "example": "const result = await mongoClient.getIncompleteTasks(100);"
+      },
+      {
+        "name": "getCompletedTasks",
+        "description": "Get all completed tasks",
+        "example": "const result = await mongoClient.getCompletedTasks(100);"
+      },
+      {
+        "name": "getTasksByPriority",
+        "description": "Get tasks by priority range",
+        "example": "const result = await mongoClient.getTasksByPriority(7, 10, 50);"
+      },
+      {
+        "name": "getTasksByTags",
+        "description": "Get tasks by tags",
+        "example": "const result = await mongoClient.getTasksByTags(['work', 'urgent'], 50);"
+      }
+    ]
+  },
+  "task_schema": {
+    "_id": "ObjectId (auto-generated)",
+    "title": "string (required)",
+    "description": "string (optional)",
+    "dueDate": "Date (optional)",
+    "priority": "number 0-10 (optional, default: 5)",
+    "priorityReasoning": "string (optional)",
+    "completed": "boolean (default: false)",
+    "tags": "string[] (optional)",
+    "createdAt": "Date (auto-generated)",
+    "updatedAt": "Date (auto-updated)"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "agent_name": "Task Prioritization Agent",
+  "agent_id": "697a770ade27522f82688052",
+  "agent_purpose": "task_prioritizer",
+  "description": "Analyzes tasks from MongoDB database, evaluates urgency based on due dates, task descriptions, and context. Provides intelligent priority rankings with explanations.",
+  "response_schema": {
+    "status": "string (success|error)",
+    "result": {
+      "response": "string",
+      "action_taken": "string (optional)",
+      "data": "object (optional, any structured data)",
+      "suggestions": [
+        "string (optional)"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string (ISO)"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "response": "I've completed the task you requested",
+      "action_taken": "Processed the input and generated output",
+      "data": {
+        "key": "value"
+      },
+      "suggestions": [
+        "You might also want to try X"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Task Prioritization Agent",
+      "timestamp": "2025-01-15T10:30:00Z"
+    }
+  },
+  "is_actual_tested": false,
+  "test_timestamp": null,
+  "test_message_used": "Hello, provide a sample response",
+  "raw_test_response": "As a Task Intelligence Assistant, I'm ready to help you manage and prioritize tasks effectively. Since no specific tasks or context have been provided, I'll give you a sample demonstration of how I typically analyze and prioritize tasks.\n\nSample Task Priority Analysis:\n\n\ud83d\udd25 High Priority Tasks:\n1. Project Quarterly Report (Priority: 9/10)\n   - Deadline: End of this week\n   - Complexity: High\n   - Impact: Critical for management review\n   - Recommendation: Allocate focused time immediately\n\n2. Client Proposal Finalization (Priority: 8/10)\n   - Deadline: In 3 days\n   - Complexity: Medium\n   - Dependencies: Requires team input\n   - Recommendation: Schedule collaborative review sessions\n\n\ud83d\udfe0 Medium Priority Tasks:\n3. Team Performance Evaluations (Priority: 6/10)\n   - Deadline: Next week\n   - Complexity: Medium\n   - Recommendation: Begin drafting, allocate 2-3 hours\n\n\ud83d\udfe2 Lower Priority Tasks:\n4. Training Module Update (Priority: 4/10)\n   - Deadline: End of month\n   - Complexity: Low\n   - Recommendation: Work on during less intensive periods\n\nProductivity Tips:\n- Block dedicated time for high-priority tasks\n- Use time-blocking technique\n- Minimize distractions during critical work\n\nWould you like me to elaborate on any aspect of task prioritization or productivity strategies?",
+  "test_error": "Response not valid JSON: Expecting value: line 1 column 1 (char 0)"
+}

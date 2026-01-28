@@ -1,0 +1,10 @@
+{
+  "agents": [
+    {
+      "name": "Task Prioritization Agent",
+      "agent_id": "697a770ade27522f82688052",
+      "type": "single",
+      "purpose": "task_prioritizer"
+    }
+  ]
+}

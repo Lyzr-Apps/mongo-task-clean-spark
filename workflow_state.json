@@ -1,0 +1,37 @@
+{
+  "current_step": "agent_testing",
+  "status": "failed",
+  "error": "Network isolation - DNS resolution failure",
+  "error_details": "Cannot reach agent.studio.lyzr.ai due to DNS name resolution errors. Environment is completely isolated from external networks.",
+  "agents": [
+    {
+      "name": "Task Prioritization Agent",
+      "id": "697a770ade27522f82688052",
+      "tested": false,
+      "test_passed": false,
+      "test_error": "DNS resolution failure: Name or service not known",
+      "existing_schema": true,
+      "schema_path": "/app/nextjs-project/response_schemas/task_prioritization_agent_response.json"
+    }
+  ],
+  "test_results": {
+    "passed": 0,
+    "failed": 2,
+    "skipped": 0
+  },
+  "network_diagnostics": {
+    "dns_configured": true,
+    "dns_server": "8.8.8.8",
+    "dns_working": false,
+    "tools_attempted": ["curl", "wget", "node-https", "python-requests"],
+    "all_failed": true
+  },
+  "available_data": {
+    "existing_schema": true,
+    "schema_tested": false,
+    "schema_is_template": true,
+    "agent_response_format": "natural_language_text"
+  },
+  "recommendation": "Use existing schema data but mark as untested. Manual testing required in internet-connected environment.",
+  "timestamp": "2026-01-28T20:58:00Z"
+}

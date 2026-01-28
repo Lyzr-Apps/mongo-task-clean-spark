@@ -1,1 +1,29 @@
-{}
+{
+  "mongodb": {
+    "tool_name": "mongodb",
+    "import_statement": "import { mongoClient } from '@/lib/external/mongodb'",
+    "available_actions": [
+      "connect",
+      "createTask",
+      "readTasks",
+      "updateTask",
+      "deleteTask",
+      "getTaskById",
+      "completeTask",
+      "uncompleteTask",
+      "getIncompleteTasks",
+      "getCompletedTasks",
+      "getTasksByPriority",
+      "getTasksByTags"
+    ],
+    "env_vars_required": [
+      "MONGO_URI",
+      "MONGO_DB_NAME"
+    ],
+    "env_vars_optional": [
+      "MONGO_COLLECTION_NAME"
+    ],
+    "description": "MongoDB integration for task storage with CRUD operations",
+    "usage_docs": "external_tools/mongodb_usage.json"
+  }
+}
